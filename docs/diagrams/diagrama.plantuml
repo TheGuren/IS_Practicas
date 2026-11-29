@@ -1,0 +1,71 @@
+@startuml ejemplo
+skinparam classAttributeIconSize 0
+
+' 1. Un teclado tiene por lo menos 105 teclas (Composición)
+class Teclado
+class Tecla
+Teclado "1" *-- "105..*" Tecla
+
+' 2. Los estudiantes, los profesores y los empleados son personas (Herencia)
+class Persona
+class Estudiante
+class Profesor
+class Empleado
+Persona <|-- Estudiante
+Persona <|-- Profesor
+Persona <|-- Empleado
+
+' 3. Un disco duro está formado por pistas, y las pistas por sectores (Composición)
+class DiscoDuro
+class Pista
+class Sector
+DiscoDuro "1" *-- "1..*" Pista
+Pista "1" *-- "1..*" Sector
+
+' 4. Un triángulo es un polígono que está formado por 3 lados (Herencia + Composición)
+class Poligono
+class Triangulo
+class Lado
+Poligono <|-- Triangulo
+Triangulo "1" *-- "3" Lado
+
+' 5-6. Un equipo de baseball está formado por jugadores y tiene asignado un estadio como homeclub
+class EquipoBaseball
+class Jugador
+class Estadio
+EquipoBaseball "1" o-- "1..*" Jugador : integra >
+EquipoBaseball "0..*" -- "1" Estadio : homeclub >
+
+' 7. Comité integrado por >=2 personas y coordinado por 1 persona que pertenece al comité
+class Comite
+Comite "0..*" o-- "2..*" Persona : integra >
+Comite "0..*" --> "1" Persona : coordinado por >
+note right on link
+  Restricción: el coordinador debe
+  pertenecer al mismo comité.
+end note
+
+' 8. Caracterización fundamentada en >=1 criterio y elemento clasificado dependiente
+class Caracterizacion
+class Criterio
+class ElementoClasificado
+Caracterizacion "0..*" -- "1..*" Criterio : se fundamenta en >
+(Caracterizacion, Criterio) .. ElementoClasificado
+
+' 9. Trabajos de investigación (TEG y TGM), tutores y estudiantes de pregrado/postgrado
+class TrabajoInvestigacion
+class TEG
+class TGM
+class EstudiantePregrado
+class EstudiantePostgrado
+
+TrabajoInvestigacion <|-- TEG
+TrabajoInvestigacion <|-- TGM
+Estudiante <|-- EstudiantePregrado
+Estudiante <|-- EstudiantePostgrado
+
+Profesor "1..2" -- "0..*" TrabajoInvestigacion : tutor >
+EstudiantePostgrado "1" -- "0..*" TGM : realiza >
+EstudiantePregrado "1..2" -- "0..*" TEG : realiza >
+
+@enduml
