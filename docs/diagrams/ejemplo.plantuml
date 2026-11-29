@@ -1,0 +1,5 @@
+@startuml
+class Persona
+class Estudiante
+Persona <|-- Estudiante
+@enduml
